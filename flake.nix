@@ -47,28 +47,28 @@
               source "$VENV_DIR/bin/activate"
             fi
 
-            # Make GraspGen importable via PYTHONPATH (no CUDA compilation needed)
-            if [ -d "$PWD/GraspGen" ]; then
-              export PYTHONPATH="$PWD/GraspGen:$PYTHONPATH"
-              if ! python -c "import omegaconf" 2>/dev/null; then
-                echo "Installing GraspGen runtime deps..."
-                pip install omegaconf hydra-core addict tensordict meshcat "diffusers==0.11.1" timm pyzmq msgpack msgpack-numpy
-              fi
-            else
-              echo "GraspGen: not found (clone GraspGen repo to \$PWD/GraspGen first)"
-            fi
+            # # Make GraspGen importable via PYTHONPATH (no CUDA compilation needed)
+            # if [ -d "$PWD/GraspGen" ]; then
+            #   export PYTHONPATH="$PWD/GraspGen:$PYTHONPATH"
+            #   if ! python -c "import omegaconf" 2>/dev/null; then
+            #     echo "Installing GraspGen runtime deps..."
+            #     pip install omegaconf hydra-core addict tensordict meshcat "diffusers==0.11.1" timm pyzmq msgpack msgpack-numpy
+            #   fi
+            # else
+            #   echo "GraspGen: not found (clone GraspGen repo to \$PWD/GraspGen first)"
+            # fi
 
             echo "Python:    $(python --version)"
             echo "Torch:     $(python -c 'import torch; print(torch.__version__)' 2>/dev/null || echo 'not found')"
             echo "SAM:       $(python -c 'import segment_anything; print("ok")' 2>/dev/null || echo 'not found')"
-            echo "GraspGen:  $(python -c '
-import sys
-from unittest.mock import MagicMock
-for m in ["spconv","spconv.pytorch","torch_scatter","webdataset"]:
-    sys.modules[m]=MagicMock()
-from grasp_gen.grasp_server import GraspGenSampler
-print("ok")
-' 2>/dev/null || echo 'not found')"
+#             echo "GraspGen:  $(python -c '
+# import sys
+# from unittest.mock import MagicMock
+# for m in ["spconv","spconv.pytorch","torch_scatter","webdataset"]:
+#     sys.modules[m]=MagicMock()
+# from grasp_gen.grasp_server import GraspGenSampler
+# print("ok")
+# ' 2>/dev/null || echo 'not found')"
           '';
         };
       }
