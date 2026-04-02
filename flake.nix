@@ -21,6 +21,7 @@
           h5py
           scikit-learn
           imageio
+          pillow
           pip
           setuptools
           yourdfpy
@@ -43,8 +44,18 @@
               python -m venv "$VENV_DIR" --system-site-packages
               source "$VENV_DIR/bin/activate"
               pip install segment-anything --no-deps
+              pip install huggingface_hub
             else
               source "$VENV_DIR/bin/activate"
+            fi
+
+            # Clone and install SAM 3 if not already present
+            SAM3_DIR="$PWD/.sam3"
+            if [ ! -d "$SAM3_DIR" ]; then
+              echo "Cloning SAM 3..."
+              git clone https://github.com/facebookresearch/sam3.git "$SAM3_DIR"
+              pip install einops timm ftfy regex iopath pycocotools
+              pip install -e "$SAM3_DIR[notebooks]"
             fi
 
             # # Make GraspGen importable via PYTHONPATH (no CUDA compilation needed)
@@ -59,8 +70,8 @@
             # fi
 
             echo "Python:    $(python --version)"
-            echo "Torch:     $(python -c 'import torch; print(torch.__version__)' 2>/dev/null || echo 'not found')"
-            echo "SAM:       $(python -c 'import segment_anything; print("ok")' 2>/dev/null || echo 'not found')"
+            # echo "Torch:     $(python -c 'import torch; print(torch.__version__)' 2>/dev/null || echo 'not found')"
+            # echo "SAM:       $(python -c 'import segment_anything; print("ok")' 2>/dev/null || echo 'not found')"
 #             echo "GraspGen:  $(python -c '
 # import sys
 # from unittest.mock import MagicMock
